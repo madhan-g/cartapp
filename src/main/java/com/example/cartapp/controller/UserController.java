@@ -1,0 +1,37 @@
+package com.example.cartapp.controller;
+
+import com.example.cartapp.common.SuccessResponse;
+import com.example.cartapp.dto.logindto;
+import com.example.cartapp.model.User;
+import com.example.cartapp.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.ModelAndView;
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+    
+    @Autowired
+    private UserService userService;
+
+    @RequestMapping("/")
+    public ModelAndView home(){
+        return new ModelAndView("index");
+    }
+
+    @PostMapping("/save")
+    public SuccessResponse userSave (@RequestBody User user){
+        return new SuccessResponse(userService.registerUser(user));
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestParam("username") String username){
+        return username;
+    }
+}
